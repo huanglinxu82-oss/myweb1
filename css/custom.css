@@ -1,0 +1,68 @@
+:root,
+[data-bs-theme=dark] {
+--bs-dark-rgb: 0, 60, 30;    
+}
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Noto+Sans+TC:wght@450&display=swap');
+
+
+/* 統一每個網頁的背景色 */
+body {font-family: "Noto Sans TC", sans-serif;background: #fff8d7;}
+/* 利用根元素作為選取器.改變整體頁面的文字大小大小 */
+html{font-size: 20px;}
+/* 標題一級的文字大小 */
+h1 {font-size: 2rem;}
+/* 標題二級的文字設定.選取器是標籤是.影響整體 */
+h2 {font-size: 1.8rem;font-weight: 800;color: rgb(39, 102, 229);}
+/* 選取器是類別.影響個別.需要手動套用動套用  */
+.h2-custom-pink {font-size: 3rem;font-weight: 800;color: rgb(255, 0, 195);}
+.text-pink {color: rgb(255, 0, 195);}
+/* 駝峰式命名.與其他CSS衝突 */
+/* 與其他CSS衝突,無法套用文字大,可強制優先套用目前樣式前樣式 */
+.iconsTitle {
+    font-size:2rem !important;
+    color: rgb(39, 102, 229);
+    vertical-align: text-bottom;
+}
+
+/*清單項目符號 */
+.list-symbol {list-style-type: circle}
+/* 清單項目色彩 */
+/* li {color: ;} */
+/* ChatGPT:旅遊安全頁面的旅遊警示的四個等級文字色彩 */
+.text-muted {
+    color: #666666;
+    /* 灰色，表示次要.輕微的資訊 */
+}
+.text-warning {
+    color: #FFDD00;
+    /* 黃色，表示提醒.警示 */
+}
+.text-alert {
+    color: #FF8800;
+    /* 橙色，表示注意或強調 */
+}
+.text-danger {
+    color: #CC0000;
+    /* 紅色，表示錯誤.危險.危險  */
+}
+/* 字體樣式粗細，100-900 */
+/* 類別:個別套用 */
+.text-boldest {
+    font-weight: 900;
+}
+/* 複合:整體套用 */
+#notes h5 {
+    font-weight: 900;
+}
+
+.imgCut {
+    width: 100%;
+    height: 500%;
+    clip:rect(0px,0px,290px,0px)
+    /* object-fit: cover; */
+}
+/* 自定義擴充 */
+.text-alert-purple { color: #6f42c1; }
+.text-alert-orange { color: #fd7e14; }
+.text-alert-dark { color: #343a40; }
+.text-alert-royal { color: #4169e1; } /* 皇家藍 */

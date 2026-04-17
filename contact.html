@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>官方留言板 - 獨立頁面</title>
+    <style>
+        :root { --primary-color: #2c3e50; --accent-color: #3498db; }
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        
+        /* 導覽列 */
+        .nav { max-width: 600px; margin: 0 auto 20px; }
+        .nav a { text-decoration: none; color: var(--accent-color); font-weight: bold; }
+
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary-color); text-align: center; margin-top: 0; }
+        
+        .input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        input, textarea { padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; width: 100%; box-sizing: border-box; }
+        textarea { height: 120px; resize: vertical; }
+        
+        button { padding: 12px; background: var(--primary-color); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background: var(--accent-color); }
+
+        .message-card { background: #fff; border: 1px solid #eee; padding: 15px; margin-bottom: 15px; border-radius: 8px; position: relative; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid #f9f9f9; padding-bottom: 5px; }
+        .username { font-weight: bold; color: var(--primary-color); }
+        .time { font-size: 12px; color: #999; }
+        .content { line-height: 1.6; color: #444; white-space: pre-wrap; }
+        .delete-btn { font-size: 12px; color: #e74c3c; cursor: pointer; float: right; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="index.html">← 返回首頁</a>
+    </div>
+
+    <div class="container">
+        <h1>訪客留言板</h1>
+        
+        <div class="input-group">
+            <input type="text" id="username" placeholder="請輸入暱稱">
+            <textarea id="content" placeholder="老大，寫點感想吧..."></textarea>
+            <button onclick="saveMessage()">送出留言</button>
+        </div>
+
+        <div id="display-area">
+            </div>
+    </div>
+
+    <script>
+        // 頁面載入時自動讀取舊留言
+        window.onload = function() {
+            renderMessages();
+        };
+
+        // 儲存留言到 localStorage
+        function saveMessage() {
+            const name = document.getElementById('username').value;
+            const text = document.getElementById('content').value;
+
+            if (!name || !text) {
+                alert("老大，名字和內容都要填喔！");
+                return;
+            }
+
+            const newMessage = {
+                id: Date.now(),
+                name: name,
+                text: text,
+                time: new Date().toLocaleString()
+            };
+
+            // 先抓出舊有的資料，沒有就給空陣列
+            const history = JSON.parse(localStorage.getItem('myGuestbook')) || [];
+            history.unshift(newMessage); // 新留言放最前面
+
+            localStorage.setItem('myGuestbook', JSON.stringify(history));
+            
+            // 清空欄位並重新渲染
+            document.getElementById('username').value = '';
+            document.getElementById('content').value = '';
+            renderMessages();
+        }
+
+        // 渲染留言列表
+        function renderMessages() {
+            const displayArea = document.getElementById('display-area');
+            const history = JSON.parse(localStorage.getItem('myGuestbook')) || [];
+            
+            displayArea.innerHTML = history.map(m => `
+                <div class="message-card">
+                    <div class="msg-header">
+                        <span class="username">${m.name}</span>
+                        <span class="time">${m.time}</span>
+                    </div>
+                    <div class="content">${m.text}</div>
+                    <span class="delete-btn" onclick="deleteMessage(${m.id})">刪除</span>
+                    <div style="clear:both;"></div>
+                </div>
+            `).join('');
+        }
+
+        // 刪除特定留言
+        function deleteMessage(id) {
+            let history = JSON.parse(localStorage.getItem('myGuestbook')) || [];
+            history = history.filter(m => m.id !== id);
+            localStorage.setItem('myGuestbook', JSON.stringify(history));
+            renderMessages();
+        }
+    </script>
+</body>
+</html>
